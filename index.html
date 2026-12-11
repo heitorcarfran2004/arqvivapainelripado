@@ -4,7 +4,7 @@
      cópia da LP de pergolados (que é o layout da alvenaria) com a paleta do entregável (azul-petróleo #173F4A + terracota #D9773E).
      Mecânica igual: preço num lugar só, botões com UTMs, back redirect para /promo, seletor pay.wiapy.com e repasse de UTMs da UTMify.
      Pixel da Meta NÃO vai na página (vai pela Cashflow).
-     PENDENTE: checkouts da Wiapy (produto ainda não cadastrado) e o script da Cashflow (oferta ainda não criada): procure TROCAR.
+     Wiapy: produto 6b1c767c5b68729a0c1fc635 (0BCi5oTUGJn 17,90 / EGVnHjTCp4 27,90 / gLKTxNe01Pa 9,90). Cashflow: oferta 015b9627.
      Ordem: faixa > hero (2 folhas do 001) > prévia (2 carrosséis) > dores > dúvidas (projeto 001) > antes e depois > benefícios >
      faixa de CTA > como funciona > o que você recebe (lista dos 50 por tipo) > bônus > planos > garantia > FAQ > preço final.
      Imagens: páginas REAIS do PDF (img/paginas, img/carrossel), antes/depois do Flow em 4:5, capas dos bônus (ChatGPT).
@@ -12,7 +12,8 @@
      Dados do projeto 001: entregaveis/painel-ripado/pilotos/projetos/P01-p1-texto.txt e P01-p2-texto.txt. -->
 <html lang="pt-BR">
 <head>
-<!-- Rastreio CashFlow: TROCAR-CASHFLOW (criar a oferta do Painel Ripado na Cashflow e colar o script aqui, no topo do head) -->
+<!-- Rastreio CashFlow (oferta Painel Ripado 015b9627, pixel 4579276872360592 da CA1 BM17) -->
+<script src="https://cashflow.mentoriaprocesso.com/t/p.js?w=8bf6383c-9940-4837-a9d9-6e3cc6dcce06&o=015b9627-c218-4f39-baed-6b5f6f0c6423" data-offer="015b9627-c218-4f39-baed-6b5f6f0c6423" data-nowprocket data-no-minify="1" data-no-optimize="1" data-cfasync="false" async></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
@@ -28,11 +29,11 @@
 <script>
   window.PRECO = '17,90';
   window.PRECO_COMPLETO = '27,90';
-  window.CHECKOUT_URL = 'TROCAR-CHECKOUT-BASICO';       // plano básico R$ 17,90 (Wiapy, ainda não cadastrado)
-  window.CHECKOUT_COMPLETO = 'TROCAR-CHECKOUT-COMPLETO';   // plano completo R$ 27,90 (Wiapy, ainda não cadastrado)
+  window.CHECKOUT_URL = 'https://pay.wiapy.com/0BCi5oTUGJn';       // plano básico R$ 17,90
+  window.CHECKOUT_COMPLETO = 'https://pay.wiapy.com/EGVnHjTCp4';   // plano completo R$ 27,90
   window.PIXEL_META_ID = '';
   window.UTMIFY_ID = '';
-  window.LINK_SAIDA = '/promo';   // back redirect: página de saída com o R$ 9,90 (o checkout dela também está como TROCAR)
+  window.LINK_SAIDA = '/promo';   // back redirect: página de saída com o R$ 9,90 (https://pay.wiapy.com/gLKTxNe01Pa no botão dela)
 </script>
 
 <!-- Pixel da Meta (só liga se tiver ID aqui; hoje vai pela Cashflow) -->
@@ -764,7 +765,7 @@ footer a{color:var(--ouro-luz)}
         <div class="de">De <s>R$ 29,90</s> por:</div>
         <div class="valor"><small>R$</small> <span data-preco>17,90</span></div>
         <div class="unico">pagamento único</div>
-        <a href="#planos" class="btn escuro ir-checkout" data-plano="basico">Quero somente o básico</a>
+        <a href="https://pay.wiapy.com/0BCi5oTUGJn" class="btn escuro ir-checkout" data-plano="basico">Quero somente o básico</a>
       </div>
 
       <div class="plano top">
@@ -789,7 +790,7 @@ footer a{color:var(--ouro-luz)}
         <div class="valor"><small>R$</small> <span data-preco-completo>27,90</span></div>
         <div class="unico">pagamento único</div>
         <span class="econ">Você economiza R$ 49,70</span>
-        <a href="#planos" class="btn ir-checkout pulsa" data-plano="completo">Quero o plano completo</a>
+        <a href="https://pay.wiapy.com/EGVnHjTCp4" class="btn ir-checkout pulsa" data-plano="completo">Quero o plano completo</a>
         <div class="selinhos">
           <span><svg class="ico"><use href="#i-escudo"/></svg>7 dias de garantia</span>
           <span><svg class="ico"><use href="#i-cadeado"/></svg>Compra segura</span>

@@ -2,7 +2,7 @@
 // Enquanto o produto não estiver na Wiapy, os checkouts são TROCAR-* e o conferir avisa (não é erro de montagem).
 //   node conferir.cjs            -> index.html e promo.html
 const fs = require('fs'); process.chdir(__dirname);
-const ESPERADO = { 'index.html': [], 'promo.html': [] };   // pôr aqui os links da Wiapy quando existirem
+const ESPERADO = { 'index.html': ['https://pay.wiapy.com/0BCi5oTUGJn', 'https://pay.wiapy.com/EGVnHjTCp4'], 'promo.html': ['https://pay.wiapy.com/gLKTxNe01Pa'] };
 let erros = 0; const erro = m => { erros++; console.log('  ERRO: ' + m); };
 for (const ARQ of ['index.html', 'promo.html']) {
   const h = fs.readFileSync(ARQ, 'utf8'), sc = h.replace(/<!--[\s\S]*?-->/g, '');
@@ -33,7 +33,7 @@ for (const ARQ of ['index.html', 'promo.html']) {
   console.log('repasse de UTMs (UTMify):', /cdn\.utmify\.com\.br\/scripts\/utms\/latest\.js/.test(sc) ? 'ok' : 'FALTA'); if (!/utms\/latest\.js/.test(sc)) erro('sem UTMify');
   if (ARQ === 'index.html') {
     const cf = /cashflow\.mentoriaprocesso\.com\/t\/p\.js\?w=[0-9a-f-]{36}&o=[0-9a-f-]{36}/.test(h);
-    console.log('cashflow:', cf ? 'ok' : 'FALTA (oferta ainda não criada: TROCAR-CASHFLOW)');
+    console.log('cashflow:', cf ? 'ok' : 'FALTA'); if (!/o=015b9627-c218-4f39-baed-6b5f6f0c6423/.test(h)) erro('sem Cashflow do Painel Ripado');
     const sel = /a\[href\*="pay\.wiapy\.com"\]/.test(h); console.log('seletor do back redirect (pay.wiapy.com):', sel ? 'ok' : 'FALTA'); if (!sel) erro('sem seletor');
     const saida = /window\.LINK_SAIDA = '\/promo'/.test(h); console.log('back redirect para /promo:', saida ? 'ok' : 'FALTA'); if (!saida) erro('back redirect');
     const pr = /window\.PRECO = '17,90'/.test(h) && /window\.PRECO_COMPLETO = '27,90'/.test(h); console.log('preços 17,90 / 27,90:', pr ? 'ok' : 'CONFERIR'); if (!pr) erro('preço');
