@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<!-- ============================================================
+     PÁGINA DE SAÍDA (back redirect da index, script padrão da UTMify).
+     NÃO colocar back redirect aqui: daria loop infinito.
+     Botão = oferta "Back Redirect" de R$ 9,90 (entrega o completo). Checkout: TROCAR-CHECKOUT-PROMO (Painel Ripado ainda não cadastrado na Wiapy).
+     ============================================================ -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Espera! 50 Projetos de Painel Ripado por R$ 9,90</title>
+<meta name="theme-color" content="#173F4A">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect x=%224%22 y=%224%22 width=%2256%22 height=%2256%22 rx=%2212%22 fill=%22%23173F4A%22/%3E%3Cpath d=%22M18 14v36M26 14v36M34 14v36M42 14v36%22 stroke=%22%23fff%22 stroke-width=%225%22 stroke-linecap=%22round%22/%3E%3C/svg%3E">
+
+<!-- Pixel da Meta: vai pela Cashflow (regra da casa), não aqui -->
+<!-- UTMify: repasse das UTMs para o checkout -->
+<script src="https://cdn.utmify.com.br/scripts/utms/latest.js" data-utmify-prevent-xcod-sck data-utmify-prevent-subids async defer></script>
+
+<link rel="preload" as="font" type="font/woff2" href="fonts/archivo-latin.woff2" crossorigin>
+<style>
+/* VERSÃO 1 "o atual, só que bonito" (d1-polido): mesmo texto e mecânica, acabamento novo. Archivo nos títulos, Inter no texto. */
+@font-face{font-family:'Archivo';font-style:normal;font-weight:700 900;font-stretch:100% 125%;font-display:swap;src:url(fonts/archivo-latin.woff2) format("woff2")}
+@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/inter-latin.woff2) format("woff2")}
+:root{--vinho:#173F4A;--vinho-esc:#10323B;--vinho-noite:#0A2228;--vinho-cl:#E1EEF0;--ouro:#D9773E;--ouro-esc:#BF6230;--ouro-cl:#FBEBDF;--ouro-luz:#F5C29C;
+  --verde:#1E9E57;--verde-esc:#167F46;--verde-cl:#E2F4EA;--tinta:#1C2528;--texto:#36403F;--cinza:#61696B;--cinza-cl:#929A9C;--linha:#ECE3D8;--papel:#FFFCF8;--areia:#F6F0E8;
+  --titulo:'Archivo','Arial Black',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;background:var(--areia);color:var(--texto);line-height:1.55;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+.alerta{background:var(--ouro);color:#fff;text-align:center;font-weight:800;font-size:13.5px;padding:11px 14px;letter-spacing:.01em}
+.pisca{display:inline-block;animation:pisca 1s infinite}
+@keyframes pisca{50%{opacity:.25}}
+.hero{position:relative;overflow:hidden;padding:30px 18px 82px;text-align:center;background:radial-gradient(120% 90% at 50% 0%,#245A68 0%,var(--vinho) 45%,var(--vinho-esc) 100%)}
+.hero::before{content:"";position:absolute;inset:0;opacity:.5;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:44px 44px}
+.hero h1{position:relative;font-family:var(--titulo);font-stretch:108%;font-size:clamp(34px,10vw,46px);line-height:1.02;font-weight:900;letter-spacing:-.022em;color:#fff}
+.hero h1 span{display:block;color:var(--ouro-luz)}
+.hero p{position:relative;margin:14px auto 0;max-width:460px;color:#D3EADB;font-size:15.5px}
+.hero p b{color:#fff}
+.wrap{max-width:520px;margin:-62px auto 0;padding:0 16px 36px;position:relative}
+.card{position:relative;background:#fff;border:2px solid var(--vinho);border-radius:26px;padding:36px 20px 24px;margin-top:0;text-align:center;box-shadow:0 0 0 6px rgba(23,63,74,.08),0 4px 10px rgba(12,32,38,.08),0 24px 56px rgba(12,32,38,.2)}
+.selo{position:absolute;top:-16px;left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--ouro);color:#fff;font-weight:800;font-size:12px;letter-spacing:.1em;text-transform:uppercase;padding:8px 18px;border-radius:999px;box-shadow:0 6px 16px rgba(217,119,62,.35)}
+.card h2{font-family:var(--titulo);font-stretch:106%;font-size:22px;line-height:1.15;font-weight:800;letter-spacing:-.015em;color:var(--tinta)}
+.de{margin-top:16px;display:flex;justify-content:center;align-items:center;gap:10px;font-size:16px;color:var(--cinza)}
+.de s{color:var(--cinza-cl);font-weight:600}
+.economize{background:var(--verde-cl);color:var(--verde-esc);font-weight:800;font-size:12.5px;padding:4px 11px;border-radius:999px}
+.preco{font-family:var(--titulo);font-stretch:104%;font-size:72px;line-height:1;font-weight:900;color:var(--vinho);margin-top:6px;letter-spacing:-.03em}
+.preco small{font-size:28px;vertical-align:.9em;margin-right:4px;letter-spacing:0}
+.avista{font-size:13.5px;color:var(--cinza);margin-top:6px}
+.timer{margin:18px auto 0;background:var(--vinho-noite);color:#fff;border-radius:14px;padding:12px 14px;font-size:14.5px;font-weight:600}
+.timer b{color:var(--ouro-luz);font-size:19px;font-variant-numeric:tabular-nums;font-family:var(--titulo)}
+.inclui{list-style:none;text-align:left;margin:22px 0 0;display:grid;gap:10px;font-size:15px}
+.inclui li{display:flex;gap:11px;align-items:flex-start;line-height:1.45}
+.inclui b{color:var(--tinta)}
+.ck{flex:0 0 22px;height:22px;border-radius:50%;background:var(--vinho);color:var(--ouro-luz);font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center;margin-top:0}
+.tit-bonus{margin:24px 0 12px;font-family:var(--titulo);font-stretch:106%;font-weight:800;font-size:17px;color:var(--vinho)}
+.bgrade{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.bgrade figure{margin:0}.bgrade img{width:100%;filter:drop-shadow(0 8px 10px rgba(12,32,38,.25))}
+.bgrade figcaption{font-size:11.5px;line-height:1.3;color:var(--cinza);margin-top:6px;font-weight:600}
+.vitrine{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;margin:28px -16px 0;padding:8px 16px}
+.vitrine::-webkit-scrollbar{display:none}
+.vitrine figure{flex:0 0 270px;margin:0;background:#fff;border:1px solid var(--linha);border-radius:12px;padding:5px;box-shadow:0 6px 18px rgba(12,32,38,.08)}.vitrine img{border-radius:8px}
+.leg-vit{text-align:center;font-size:13px;color:var(--cinza);margin-top:10px}
+.btn{display:block;margin-top:24px;color:#fff;text-decoration:none;font-weight:900;font-size:18px;letter-spacing:.01em;padding:19px 14px;border-radius:14px;
+  background:linear-gradient(180deg,#23B063 0%,var(--verde) 55%,#1A8F4E 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 2px 0 #157541,0 12px 26px rgba(30,158,87,.36);text-shadow:0 1px 1px rgba(0,0,0,.12);animation:pulsa 1.8s infinite}
+@keyframes pulsa{50%{transform:scale(1.03)}}
+.selos{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 14px;margin-top:14px;font-size:12.5px;color:var(--cinza);font-weight:600}
+.garantia{display:flex;gap:16px;align-items:center;background:#fff;border:1px solid var(--linha);border-radius:20px;padding:18px;margin-top:22px;box-shadow:0 6px 20px rgba(12,32,38,.06)}
+.escudo{flex:0 0 68px;height:68px;border-radius:50%;background:radial-gradient(circle at 50% 35%,#245A68,var(--vinho-esc));color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;box-shadow:0 0 0 3px #fff,0 0 0 6px var(--ouro)}
+.escudo b{font-family:var(--titulo);font-size:28px;font-weight:900;color:var(--ouro-luz)}.escudo span{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.garantia h3{font-family:var(--titulo);font-stretch:104%;font-size:17px;line-height:1.2;color:var(--tinta);letter-spacing:-.01em}.garantia p{font-size:14px;color:var(--cinza);margin-top:3px}
+footer{text-align:center;font-size:12px;color:var(--cinza-cl);padding:0 16px 30px}
+@media (prefers-reduced-motion:reduce){.btn,.pisca{animation:none}}
+</style>
+<script>document.addEventListener("DOMContentLoaded",function(){document.querySelectorAll("img").forEach(function(i){i.addEventListener("error",function(){i.style.display="none"})})});</script>
+</head>
+<body>
+
+<div class="alerta"><span class="pisca">⚠️</span> Não feche esta página ou você perde o desconto</div>
+
+<div class="hero">
+  <h1>Espera! <span>Não vá embora ainda</span></h1>
+  <p>Antes de sair, liberamos o material completo <b>por menos</b>. Esse valor não aparece em nenhum outro lugar do site e some quando você fechar esta página.</p>
+</div>
+
+<div class="wrap">
+
+  <div class="card">
+    <span class="selo">Oferta exclusiva de saída</span>
+    <h2>50 Projetos de Painel Ripado<br>+ os 3 bônus</h2>
+
+
+    <div class="de"><s>R$ 27,90</s><span class="economize">Economize R$ 18</span></div>
+    <div class="preco"><small>R$</small>9,90</div>
+    <p class="avista">pagamento único · acesso vitalício</p>
+
+    <div class="timer">⏱ Esta oferta expira em: <b id="relogio">10:00</b></div>
+
+    <ul class="inclui">
+      <li><span class="ck">✓</span><span>Os <b>50 projetos completos</b>: parede da TV, cabeceira, divisória, porta oculta, móveis, banheiro, varanda e mais</span></li>
+      <li><span class="ck">✓</span><span>Quantas ripas, o espaço entre elas e quanto custa em cada projeto</span></li>
+      <li><span class="ck">✓</span><span>Tabela de corte pra madeireira, como prender e qual acabamento</span></li>
+      <li><span class="ck">✓</span><span>PDF pra abrir no celular, no computador ou levar pra madeireira</span></li>
+      <li><span class="ck">✓</span><span>Entrega imediata e acesso vitalício</span></li>
+    </ul>
+
+    <div class="tit-bonus">🎁 Os 3 bônus continuam inclusos</div>
+    <div class="bgrade">
+      <figure><img src="img/bonus/bonus-1.webp" width="640" height="562" alt="Capa do bônus Calculadora de Ripas"><figcaption>Calculadora de ripas</figcaption></figure>
+      <figure><img src="img/bonus/bonus-2.webp" width="640" height="670" alt="Capa do bônus Guia de Cores e Acabamentos"><figcaption>Cores e acabamentos</figcaption></figure>
+      <figure><img src="img/bonus/bonus-3.webp" width="640" height="544" alt="Capa do bônus Guia da Madeireira"><figcaption>Guia da madeireira</figcaption></figure>
+    </div>
+
+    <a href="TROCAR-CHECKOUT-PROMO" class="btn ir-checkout">QUERO TUDO POR R$ 9,90</a>
+    <div class="selos"><span>🔒 Compra segura</span><span>⚡ Entrega imediata</span><span>🛡️ Risco zero</span></div>
+  </div>
+
+  <div class="garantia">
+    <div class="escudo"><b>7</b><span>dias</span></div>
+    <div>
+      <h3>O risco continua sendo nosso</h3>
+      <p>Abra o material e escolha o seu projeto. Se em 7 dias achar que não era pra você, o valor volta inteiro. Sem perguntas.</p>
+    </div>
+  </div>
+  <div class="vitrine" id="vitrine">
+    <figure><img src="img/carrossel/P01-1.webp" width="760" height="507" alt="Página real do material" loading="lazy"></figure>
+    <figure><img src="img/carrossel/P01-2.webp" width="760" height="507" alt="Página real do material" loading="lazy"></figure>
+    <figure><img src="img/carrossel/P02-1.webp" width="760" height="507" alt="Página real do material" loading="lazy"></figure>
+    <figure><img src="img/carrossel/P02-2.webp" width="760" height="507" alt="Página real do material" loading="lazy"></figure>
+    <figure><img src="img/carrossel/P03-1.webp" width="760" height="507" alt="Página real do material" loading="lazy"></figure>
+    <figure><img src="img/carrossel/P03-2.webp" width="760" height="507" alt="Página real do material" loading="lazy"></figure>
+    <figure><img src="img/carrossel/P10-1.webp" width="760" height="507" alt="Página real do material" loading="lazy"></figure>
+    <figure><img src="img/carrossel/P10-2.webp" width="760" height="507" alt="Página real do material" loading="lazy"></figure>
+    <figure><img src="img/carrossel/P26-1.webp" width="760" height="507" alt="Página real do material" loading="lazy"></figure>
+    <figure><img src="img/carrossel/P26-2.webp" width="760" height="507" alt="Página real do material" loading="lazy"></figure>
+    <figure><img src="img/carrossel/P35-1.webp" width="760" height="507" alt="Página real do material" loading="lazy"></figure>
+    <figure><img src="img/carrossel/P35-2.webp" width="760" height="507" alt="Página real do material" loading="lazy"></figure>
+    <figure aria-hidden="true"><img src="img/carrossel/P01-1.webp" width="760" height="507" alt="" loading="lazy"></figure>
+    <figure aria-hidden="true"><img src="img/carrossel/P01-2.webp" width="760" height="507" alt="" loading="lazy"></figure>
+    <figure aria-hidden="true"><img src="img/carrossel/P02-1.webp" width="760" height="507" alt="" loading="lazy"></figure>
+    <figure aria-hidden="true"><img src="img/carrossel/P02-2.webp" width="760" height="507" alt="" loading="lazy"></figure>
+    <figure aria-hidden="true"><img src="img/carrossel/P03-1.webp" width="760" height="507" alt="" loading="lazy"></figure>
+    <figure aria-hidden="true"><img src="img/carrossel/P03-2.webp" width="760" height="507" alt="" loading="lazy"></figure>
+    <figure aria-hidden="true"><img src="img/carrossel/P10-1.webp" width="760" height="507" alt="" loading="lazy"></figure>
+    <figure aria-hidden="true"><img src="img/carrossel/P10-2.webp" width="760" height="507" alt="" loading="lazy"></figure>
+    <figure aria-hidden="true"><img src="img/carrossel/P26-1.webp" width="760" height="507" alt="" loading="lazy"></figure>
+    <figure aria-hidden="true"><img src="img/carrossel/P26-2.webp" width="760" height="507" alt="" loading="lazy"></figure>
+    <figure aria-hidden="true"><img src="img/carrossel/P35-1.webp" width="760" height="507" alt="" loading="lazy"></figure>
+    <figure aria-hidden="true"><img src="img/carrossel/P35-2.webp" width="760" height="507" alt="" loading="lazy"></figure>
+  </div>
+  <p class="leg-vit">Páginas reais do material: o projeto com medidas e a ficha de execução de cada painel</p>
+</div>
+
+<footer>Material digital de uso pessoal. A reprodução ou revenda dos arquivos não é autorizada.</footer>
+
+<script>
+  // UTMs da URL vão junto para o checkout
+  (function () {
+    var q = new URLSearchParams(location.search);
+    document.querySelectorAll('.ir-checkout').forEach(function (a) {
+      var u = new URL(a.href);
+      q.forEach(function (v, k) { if (!u.searchParams.has(k)) u.searchParams.set(k, v); });
+      a.href = u.toString();
+    });
+  })();
+  // vitrine deslizando sozinha (mesma mecânica das outras páginas de back)
+  (function () {
+    var t = document.getElementById('vitrine'), arr = false, ac = 0;
+    if (!t || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    function q() { if (!arr) { ac += 0.4; if (ac >= 1) { var p = Math.floor(ac); ac -= p; t.scrollLeft += p; } if (t.scrollLeft >= t.scrollWidth / 2) t.scrollLeft -= t.scrollWidth / 2; } requestAnimationFrame(q); }
+    ['pointerdown', 'touchstart'].forEach(function (e) { t.addEventListener(e, function () { arr = true; }, { passive: true }); });
+    ['pointerup', 'pointercancel', 'touchend', 'touchcancel', 'mouseleave'].forEach(function (e) { t.addEventListener(e, function () { arr = false; }, { passive: true }); });
+    requestAnimationFrame(q);
+  })();
+  // contagem de 10 min (trava em 00:00, a oferta não some)
+  (function () {
+    var el = document.getElementById('relogio'), resta = 600;
+    setInterval(function () {
+      if (resta > 0) resta--;
+      el.textContent = String(Math.floor(resta / 60)).padStart(2, '0') + ':' + String(resta % 60).padStart(2, '0');
+    }, 1000);
+  })();
+</script>
+</body>
+</html>
