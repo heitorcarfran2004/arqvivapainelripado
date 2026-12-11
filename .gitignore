@@ -5,3 +5,6 @@ _prints/
 _*
 README.md
 .env*
+
+.vercel
+.env*
