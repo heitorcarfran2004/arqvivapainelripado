@@ -745,6 +745,77 @@ footer a{color:var(--ouro-luz)}
   </div>
 </section>
 
+<!-- ============ 9b. DEPOIMENTOS (molde da LP do vinho: faixa escura, carrossel que anda sozinho e arrasta com o dedo).
+     Só aparece com print REAL de cliente do Painel Ripado: ponha os prints em Downloads\Painel Ripado\Depoimentos
+     e rode python _geracao/depoimentos.py (gera img/depoimentos e a lista DEPOS abaixo). Lista vazia = a seção some. ============ -->
+<section class="depoimentos" id="depoimentos">
+  <style>
+    .depoimentos{background:linear-gradient(180deg,var(--vinho) 0%,var(--vinho-noite) 100%);color:#fff;overflow:hidden;padding-top:clamp(42px,8vw,72px);padding-bottom:clamp(42px,8vw,72px)}
+    .depoimentos h2{color:#fff}
+    .depoimentos h2 em{color:var(--ouro-luz)}
+    .depoimentos .tag{background:var(--ouro);color:#fff;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+    .depoimentos .sub-dep{font-size:clamp(15px,4vw,17.5px);color:#D7E6E9;max-width:560px;margin:6px auto 0}
+    .dep-marquee{margin-top:26px;position:relative;width:100%;overflow-x:auto;overflow-y:hidden;
+      -webkit-overflow-scrolling:touch;scrollbar-width:none;cursor:grab;touch-action:pan-x pan-y;
+      -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
+              mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+    .dep-marquee::-webkit-scrollbar{display:none}
+    .dep-marquee.arrastando{cursor:grabbing}
+    .dep-track{display:flex;gap:16px;width:max-content;padding:4px 0 18px}
+    .dep-card{flex:0 0 auto;width:352px;background:var(--papel);border-radius:18px;padding:8px;box-shadow:0 10px 28px rgba(0,0,0,.28);border:1.5px solid rgba(255,255,255,.12)}
+    .dep-card img{width:100%;height:auto;display:block;border-radius:12px;-webkit-user-drag:none;user-select:none;pointer-events:none}
+    @media (max-width:600px){.dep-card{width:282px}}
+  </style>
+  <div class="wrap">
+    <div class="centro">
+      <span class="tag">💬 Quem já fez o seu</span>
+      <h2>O que chega no <em>nosso WhatsApp</em></h2>
+      <p class="sub-dep">Mensagens reais de quem comprou e já fez o painel em casa. Arraste para o lado.</p>
+    </div>
+  </div>
+  <div class="dep-marquee" aria-label="Depoimentos de clientes no WhatsApp"><div class="dep-track"></div></div>
+  <script>
+  var DEPOS = []; // [nº do print, altura em px a 600 de largura]: gerado por _geracao/depoimentos.py
+  (function () {
+    var sec = document.getElementById('depoimentos');
+    if (!DEPOS.length) { sec.remove(); return; }            // sem print real, a seção não aparece
+    var cards = DEPOS.map(function (d) { return '<div class="dep-card"><img src="img/depoimentos/depo-' + d[0] + '.webp" width="600" height="' + d[1] + '" alt="Depoimento de cliente no WhatsApp" loading="lazy" draggable="false"></div>'; }).join('');
+    var tr = sec.querySelector('.dep-track'); tr.innerHTML = cards + cards.replace(/class="dep-card"/g, 'class="dep-card" aria-hidden="true"').replace(/alt="[^"]*"/g, 'alt=""');
+    // carrossel do vinho: anda sozinho para a esquerda e a pessoa também arrasta com o dedo (ou o mouse)
+    var el = sec.querySelector('.dep-marquee');
+    var reduz = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var VEL = window.innerWidth <= 600 ? 45 : 40;          // px por segundo
+    var pos = 0, ultimo = 0, mexeu = 0, tocando = false, emCima = false;
+    function metade() { return el.scrollWidth / 2; }
+    function laco() {
+      var m = metade(); if (!m) return;
+      if (el.scrollLeft >= m) { el.scrollLeft -= m; pos = el.scrollLeft; }
+      else if (el.scrollLeft <= 0) { el.scrollLeft += m; pos = el.scrollLeft; }
+    }
+    function quadro(t) {
+      var dt = ultimo ? Math.min(t - ultimo, 64) : 16; ultimo = t;
+      if (!reduz && !tocando && !emCima && Date.now() - mexeu > 1800) { pos += VEL * dt / 1000; el.scrollLeft = pos; laco(); }
+      requestAnimationFrame(quadro);
+    }
+    function usuario() { mexeu = Date.now(); pos = el.scrollLeft; }
+    el.addEventListener('touchstart', function () { tocando = true; usuario(); }, { passive: true });
+    el.addEventListener('touchend', function () { tocando = false; usuario(); }, { passive: true });
+    el.addEventListener('touchcancel', function () { tocando = false; usuario(); }, { passive: true });
+    el.addEventListener('wheel', usuario, { passive: true });
+    el.addEventListener('scroll', function () { if (tocando || Date.now() - mexeu < 1800) { usuario(); laco(); } }, { passive: true });
+    var hover = window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches;
+    el.addEventListener('mouseenter', function () { if (hover) emCima = true; });
+    el.addEventListener('mouseleave', function () { emCima = false; arrasto = null; el.classList.remove('arrastando'); });
+    var arrasto = null;
+    el.addEventListener('mousedown', function (ev) { arrasto = { x: ev.clientX, s: el.scrollLeft }; el.classList.add('arrastando'); usuario(); ev.preventDefault(); });
+    window.addEventListener('mousemove', function (ev) { if (!arrasto) return; el.scrollLeft = arrasto.s - (ev.clientX - arrasto.x); usuario(); laco(); arrasto.s = el.scrollLeft; arrasto.x = ev.clientX; });
+    window.addEventListener('mouseup', function () { if (arrasto) { arrasto = null; el.classList.remove('arrastando'); usuario(); } });
+    window.addEventListener('load', function () { el.scrollLeft = 1; pos = 1; });
+    requestAnimationFrame(quadro);
+  })();
+  </script>
+</section>
+
 <!-- ============ 10. PLANOS ============ -->
 <section class="creme-2" id="planos">
   <div class="wrap">
@@ -859,7 +930,6 @@ footer a{color:var(--ouro-luz)}
   var PRONTOS = [['P01','Painel da TV até o teto'],['P02','Cabeceira até o teto'],['P03','Divisória vazada'],['P04','Parede com porta oculta'],
     ['P10','Painel da TV preto com ripa fina'],['P18','Cabeceira solta sem furar'],['P26','Porta de correr ripada'],['P32','Rack ripado'],
     ['P35','Cantinho do café'],['P47','Painel da varanda']];
-  var DEPOS = []; // sem depoimentos: produto novo, ainda sem prints reais de cliente
   var LISTA = [
     ['Parede da TV', 13, ['Painel Ripado da TV até o Teto 2,00 x 2,60 m','Painel da TV com Rack Suspenso 2,40 x 2,60 m','Painel da TV com LED Embutido 2,00 x 2,60 m','Painel da TV com Nicho Lateral 2,60 x 2,60 m','Painel Só Atrás da TV (parede pequena) 1,20 x 2,60 m','Painel da TV com Prateleiras Flutuantes 2,40 x 2,60 m','Painel da TV Preto com Ripa Fina 2,20 x 2,60 m','Painel Ripado Horizontal da TV 2,40 x 1,40 m','Painel da TV de Canto (em L) 2,60 x 2,60 m','Painel da TV sobre Chapa (parede torta ou manchada) 2,00 x 2,60 m','Painel da TV no Quarto 1,40 x 2,60 m','Painel da TV com Ripa Larga (estilo nórdico) 2,40 x 2,60 m','Painel da TV para Kitnet (pé-direito 2,40 m) 1,60 x 2,40 m']],
     ['Quarto e cabeceira', 9, ['Cabeceira Ripada até o Teto (casal) 1,80 x 2,60 m','Meia Parede Ripada atrás da Cama 3,00 x 1,20 m','Cabeceira Solta sem Furar (para aluguel) 1,60 x 1,20 m','Cabeceira com Criados Suspensos 2,40 x 2,60 m','Cabeceira com LED atrás (efeito halo) 1,80 x 1,30 m','Cabeceira de Solteiro 1,00 x 1,20 m','Meia Parede Ripada do Quarto do Bebê 3,00 x 1,10 m','Parede Inteira do Quarto Ripada 3,00 x 2,60 m','Cabeceira com Prateleira e Arandelas 2,00 x 1,40 m']],
